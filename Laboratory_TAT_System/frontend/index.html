@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory TAT Prediction System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Laboratory TAT Prediction System</h1>
+        <p>Predict laboratory sample turnaround time using Machine Learning</p>
+    </header>
+    <section class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Predictions</h3>
+        <p id="totalPredictions">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Average TAT</h3>
+        <p id="averageTat">0 min</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Fastest TAT</h3>
+        <p id="fastestTat">0 min</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Slowest TAT</h3>
+        <p id="slowestTat">0 min</p>
+    </div>
+
+</section>
+
+    <main>
+        <section class="card">
+            <h2>Sample Information</h2>
+
+            <form id="predictionForm">
+
+                <div class="form-grid">
+
+                    <label>Day of Week
+                        <input name="Day_of_Week" value="Monday" required>
+                    </label>
+
+                    <label>Shift
+                        <input name="Shift" value="Morning" required>
+                    </label>
+
+                    <label>Department
+                        <input name="Department" value="Hematology" required>
+                    </label>
+
+                    <label>Test Type
+                        <input name="Test_Type" value="CBC" required>
+                    </label>
+
+                    <label>Priority Level
+                        <input name="Priority_Level" value="Routine" required>
+                    </label>
+
+                    <label>Sample Complexity Score
+                        <input type="number" step="any" name="Sample_Complexity_Score" value="2" required>
+                    </label>
+
+                    <label>Transport Time (Minutes)
+                        <input type="number" step="any" name="Transport_Time_Mins" value="10" required>
+                    </label>
+
+                    <label>Available Staff
+                        <input type="number" step="any" name="Available_Staff" value="5" required>
+                    </label>
+
+                    <label>Average Staff Experience (Years)
+                        <input type="number" step="any" name="Staff_Experience_Avg_Yrs" value="4" required>
+                    </label>
+
+                    <label>Sample Workload Queue
+                        <input type="number" step="any" name="Sample_Workload_Queue" value="10" required>
+                    </label>
+
+                    <label>Machine Capabilities
+                        <input name="Machine_Capabilities" value="Hematology" required>
+                    </label>
+
+                    <label>Machine Throughput Per Hour
+                        <input type="number" step="any" name="Machine_Throughput_Per_Hr" value="30" required>
+                    </label>
+
+                    <label>Active Machines Count
+                        <input type="number" step="any" name="Active_Machines_Count" value="2" required>
+                    </label>
+
+                    <label>Machine Downtime Flag (0 or 1)
+                        <input type="number" min="0" max="1" step="1" name="Machine_Downtime_Flag" value="0" required>
+                    </label>
+
+                    <label>Repeat Test Flag (0 or 1)
+                        <input type="number" min="0" max="1" step="1" name="Repeat_Test_Flag" value="0" required>
+                    </label>
+
+                    <label>Reagent Stock Status
+                        <input name="Reagent_Stock_Status" value="Available" required>
+                    </label>
+
+                    <label>Collection Hour (0–23)
+                        <input type="number" min="0" max="23" name="Collection_Hour" value="9" required>
+                    </label>
+
+                    <label>Collection Month (1–12)
+                        <input type="number" min="1" max="12" name="Collection_Month" value="12" required>
+                    </label>
+
+                </div>
+
+                <button type="submit">Predict Turnaround Time</button>
+
+            </form>
+
+            <div id="result"></div>
+<section class="history-section">
+
+    <h2>Prediction History</h2>
+
+    <div class="history-controls">
+
+        <input
+            type="text"
+            id="searchHistory"
+            placeholder="Search department or test type..."
+        >
+
+        <select id="priorityFilter">
+            <option value="">All Priorities</option>
+            <option value="Routine">Routine</option>
+            <option value="Urgent">Urgent</option>
+            <option value="STAT">STAT</option>
+        </select>
+
+        <button type="button" id="loadHistory">
+            Load History
+        </button>
+
+    </div>
+
+    <div id="history"></div>
+
+</section>
+
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
